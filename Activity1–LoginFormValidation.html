@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Validation</title>
+</head>
+<body>
+<h2>Login Form</h2>
+<form id="loginForm">
+<p>
+<label>Username:</label>
+<input type="text" id="username">
+</p>
+<p>
+<label>Password:</label>
+<input type="password" id="password">
+</p>
+<button type="submit">Login</button>
+</form>
+
+<p id="message"></p>
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const message = document.getElementById('message');
+
+    if (username === '' && password.length < 8) {
+        message.textContent = 'Username cannot be empty and Password must be at least 8 characters';
+        message.style.color = 'red';
+    } else if (username === '') {
+        message.textContent = 'Username cannot be empty';
+        message.style.color = 'red';
+    } else if (password.length < 8) {
+        message.textContent = 'Password must be at least 8 characters';
+        message.style.color = 'red';
+    } else {
+        message.textContent = 'Login successful';
+        message.style.color = 'green';
+    } 
+});
+</script>
+</body>
+</html>
